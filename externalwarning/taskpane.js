@@ -76,6 +76,40 @@
             warning.classList.add("hidden");
         }
         ok.classList.add("hidden");
+
+        setNotification(externalCount);
+    }
+
+    function setNotification(externalCount) {
+        try {
+            var item = Office.context.mailbox.item;
+            if (!item || !item.notificationMessages) {
+                return;
+            }
+            var nm = item.notificationMessages;
+
+            if (externalCount > 0) {
+                nm.replaceAsync(NOTE_KEY, {
+                    type: Office.MailboxEnums.ItemNotificationMessageType.InsightMessage,
+                    message: getWarningText(),
+                    icon: "icon16",
+                    persistent: true
+                }, function (r) {
+                    if (r.status !== Office.AsyncResultStatus.Succeeded) {
+                        nm.addAsync(NOTE_KEY, {
+                            type: Office.MailboxEnums.ItemNotificationMessageType.InsightMessage,
+                            message: getWarningText(),
+                            icon: "icon16",
+                            persistent: true
+                        });
+                    }
+                });
+            } else {
+                nm.removeAsync(NOTE_KEY);
+            }
+        } catch (e) {
+            // notificationMessages kanske saknas i äldre klient – ignorera tyst
+        }
     }
 
     function showError(msg) {
