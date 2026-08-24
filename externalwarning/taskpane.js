@@ -4,6 +4,8 @@
     // Fångar name@riksbank.se och name@sub.riksbank.se
     var INTERNAL_DOMAIN_REGEX = /@(\w+\.)?riksbank\.se$/i;
 
+    var NOTE_KEY = "externalWarningNote";
+
     var TEXT_SV = "En eller flera mottagare är externa.";
     var TEXT_OTHER = "One or more recipients are external.";
 

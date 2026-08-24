@@ -22,7 +22,7 @@
 
   <Requirements>
     <Sets>
-      <Set Name="Mailbox" MinVersion="1.10" />
+      <Set Name="Mailbox" MinVersion="1.5" />
     </Sets>
   </Requirements>
 
@@ -45,27 +45,14 @@
 
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Requirements>
-      <bt:Sets DefaultMinVersion="1.10">
+      <bt:Sets DefaultMinVersion="1.5">
         <bt:Set Name="Mailbox" />
       </bt:Sets>
     </Requirements>
     <Hosts>
       <Host xsi:type="MailHost">
-        <Runtimes>
-          <Runtime resid="functionFile">
-            <Override type="javascript" resid="functionFile" />
-          </Runtime>
-        </Runtimes>
         <DesktopFormFactor>
           <FunctionFile resid="functionFile" />
-
-          <ExtensionPoint xsi:type="LaunchEvent">
-            <LaunchEvents>
-              <LaunchEvent Type="OnNewMessageCompose" FunctionName="onComposeHandler" />
-              <LaunchEvent Type="OnMessageReplyDialog" FunctionName="onComposeHandler" />
-            </LaunchEvents>
-            <SourceLocation resid="functionFile" />
-          </ExtensionPoint>
 
           <ExtensionPoint xsi:type="MessageComposeCommandSurface">
             <OfficeTab id="TabDefault">
