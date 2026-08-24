@@ -1,0 +1,29 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 14px;
+}
+
+.warning {
+    background-color: #ffeb3b;
+    color: #000000;
+    padding: 10px 14px;
+    border: 1px solid #e0c200;
+    border-radius: 4px;
+    margin: 8px;
+    font-weight: 600;
+}
+
+.ok {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 10px 14px;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    margin: 8px;
+}
+
+.hidden {
+    display: none;
+}

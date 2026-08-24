@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+
+  <Id>b4c1e2f0-1234-4a5b-9c6d-0a1b2c3d4e5f</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Riksbank</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="externalwarning" />
+  <Description DefaultValue="Visar en varning när ett meddelande har externa mottagare." />
+  <IconUrl DefaultValue="https://signal-5.github.io/externalwarning/icon-64.png" />
+  <HighResolutionIconUrl DefaultValue="https://signal-5.github.io/externalwarning/icon-128.png" />
+  <SupportUrl DefaultValue="https://signal-5.github.io/externalwarning/support.html" />
+
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.5" />
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://signal-5.github.io/externalwarning/taskpane.html" />
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteItem</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit" />
+    <Rule xsi:type="ItemIs" ItemType="Appointment" FormType="Edit" />
+  </Rule>
+
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.5">
+        <bt:Set Name="Mailbox" />
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="functionFile" />
+
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="msgComposeGroup">
+                <Label resid="groupLabel" />
+                <Control xsi:type="Button" id="showTaskPaneButton">
+                  <Label resid="taskpaneLabel" />
+                  <Supertip>
+                    <Title resid="taskpaneLabel" />
+                    <Description resid="taskpaneTip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="icon16" />
+                    <bt:Image size="32" resid="icon32" />
+                    <bt:Image size="80" resid="icon80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="taskpaneUrl" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="https://signal-5.github.io/externalwarning/icon-64.png" />
+        <bt:Image id="icon32" DefaultValue="https://signal-5.github.io/externalwarning/icon-64.png" />
+        <bt:Image id="icon80" DefaultValue="https://signal-5.github.io/externalwarning/icon-128.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="functionFile" DefaultValue="https://signal-5.github.io/externalwarning/commands.html" />
+        <bt:Url id="taskpaneUrl" DefaultValue="https://signal-5.github.io/externalwarning/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="groupLabel" DefaultValue="External Warning" />
+        <bt:String id="taskpaneLabel" DefaultValue="External Warning" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="taskpaneTip" DefaultValue="Visar varning om externa mottagare." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
