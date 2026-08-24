@@ -20,33 +20,43 @@ Text:
 ------------------------------------------------------------
 FÖRUTSÄTTNINGAR
 ------------------------------------------------------------
-- Du behöver Node.js installerat (https://nodejs.org).
-  Detta krävs bara för att köra en lokal webbserver som
-  serverar add-in-filerna. Inga admin-rättigheter behövs.
+- Om du använder ALTERNATIV A (hostar filerna på en egen
+  webbplats, t.ex. sigtrap.org) behöver du INTE Node.js,
+  npx eller någon lokal server. Du installerar bara
+  manifest.xml direkt i Outlook (STEG 2).
+
+- Node.js/npx behövs ENDAST för ALTERNATIV B (lokal server)
+  eller om du vill validera manifestet lokalt. Inga
+  admin-rättigheter behövs för att installera Node.js
+  (https://nodejs.org, välj användarinstallation).
+
 - Alla filer ska ligga i:
   c:\Users\ianvit\Documents\VS\externalwarning\
 
 
 ------------------------------------------------------------
-STEG 1 – Hosta filerna via HTTPS
+STEG 1 – Hosta filerna via HTTPS (GitHub Pages)
 ------------------------------------------------------------
-Add-in-filerna MÅSTE serveras via HTTPS. Du har två val:
+Add-in-filerna MÅSTE serveras via HTTPS från en plats som
+INTE blockerar Microsofts office.js eller Outlooks iframe.
 
-ALTERNATIV A (rekommenderas – ingen lokal server):
-  Ladda upp ALLA filer (taskpane.html, taskpane.css,
-  taskpane.js, commands.html, commands.js, support.html,
-  icon-64.png, icon-128.png) till din webbplats:
-      https://sigtrap.org/static/public/externalwarning/
+REKOMMENDERAT: GitHub Pages (gratis, ingen server att drifta).
+  Filerna ligger på:
+      https://signal-5.github.io/externalwarning/
   Manifestet pekar redan på denna URL.
+  Ladda upp ALLA filer UTOM manifest.xml:
+      taskpane.html, taskpane.css, taskpane.js,
+      commands.html, commands.js, support.html,
+      icon-64.png, icon-128.png
   Testa i webbläsaren att
-      https://sigtrap.org/static/public/externalwarning/taskpane.html
-  laddas utan certifikatvarning.
-  Ladda INTE upp manifest.xml till webbservern – den
-  installerar du lokalt (se STEG 2).
+      https://signal-5.github.io/externalwarning/taskpane.html
+  laddas utan fel.
 
-  OBS: SharePoint/OneDrive (t.ex. mysite2019) fungerar
-  oftast INTE, eftersom HTML-filer där inte får visas i
-  Outlooks task pane (fel headers/iframe-blockering).
+  OBS: Egna servrar (t.ex. Carbonio/Zextras eller
+  SharePoint/OneDrive) fungerar oftast INTE, eftersom de
+  sätter en Content-Security-Policy som blockerar
+  https://appsforoffice.microsoft.com/.../office.js,
+  vilket ger felet "Office is not defined".
 
 ALTERNATIV B (lokal server – kräver att manifestet pekar
 på https://localhost:3000/):
@@ -131,9 +141,16 @@ readme.txt      - Denna fil
 ------------------------------------------------------------
 FELSÖKNING
 ------------------------------------------------------------
-- Certifikatvarning i webbläsaren för localhost:3000:
-  kör "npx office-addin-dev-certs install" igen och starta
-  om webbläsaren/Outlook.
+- "Office is not defined" / office.js blockeras av CSP:
+  Servern tillåter inte att office.js laddas. Använd
+  GitHub Pages i stället (se STEG 1).
+
+- Validera manifestet:
+  Det finns inget officiellt webbgränssnitt för validering.
+  Enklast: prova installera manifest.xml direkt i Outlook
+  och läs felmeddelandet. Vill du ha lokal validering krävs
+  Node.js/npx (kommandot "npx office-addin-manifest validate
+  manifest.xml"), men det är inte nödvändigt.
 
 - Rutan visas inte automatiskt mellan subject och meddelande:
   Outlook placerar egna task panes i en sidopanel, inte som
