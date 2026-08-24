@@ -72,11 +72,10 @@
         if (externalCount > 0) {
             warningText.textContent = getWarningText();
             warning.classList.remove("hidden");
-            ok.classList.add("hidden");
         } else {
             warning.classList.add("hidden");
-            ok.classList.remove("hidden");
         }
+        ok.classList.add("hidden");
     }
 
     function showError(msg) {
